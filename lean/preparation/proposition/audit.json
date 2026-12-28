@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zeros in the basis matrices are retained; answer zero corresponds to the first PDF column. Input x=3 and y=2 select the final original bases, so no last basis or last answer is lost through zero-based indexing.",
+      "clause": "game",
+      "conclusion": "Multiplying each normalized PDF column by its own positive divisor gives exactly the target integer vector. The dot product is multiplied by a nonzero product of divisors, preserving each zero predicate and hence the original game.",
+      "definitions": "The first index of each lalBasis is the answer column and the second is the coordinate row. lalAlice selects the four original U bases, lalBob selects the three original V bases, and lalWeight is the diagonal of S.",
+      "dependencies": "A single budgeted exact-data check compared every one of the 252 PDF-transcribed entries against the target, manuscript and cached author Game definitions, checked all seven Gram matrices and enumerated 432 dot predicates, yielding 220 losses.",
+      "hypotheses": "The PDF game loses exactly when the weighted column inner product vanishes. All displayed basis entries are real, so the missing explicit conjugation on the integer Alice vector has no effect on that inner product.",
+      "nonvacuity": "Appendix A supplies seven orthonormal bases and S has weights one, one, two, two, two, two. The state with these diagonal coefficients gives a perfect strategy using the associated real rank-one projectors.",
+      "quantifiers": "The losing predicate covers all four Alice inputs, all three Bob inputs and all six answers on each side. It preserves all 432 combinations and does not merge, discard or renumber a reduced answer alphabet.",
+      "scope_and_credit": "Olivier Lalonde defines the game in Section 3 equation 1, specializes it in Section 4.1 and gives its seven bases in Appendix A. The author Game file is a data cross-check, not a proof of the selected self-test conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two coefficients are one over sqrt eighteen and the remaining four are two over sqrt eighteen. There is no natural division: the branch coefficient is complex and Real.sqrt fixes the nonnegative root.",
+      "clause": "target",
+      "conclusion": "After grouping the target registers, the output coefficients are Phi(a,b) times eta(p,q). This is the specified six-dimensional factor rather than only a Schmidt-rank lower bound or an entropy constraint.",
+      "definitions": "The coefficient is zero off the diagonal and lalWeight a divided by the positive real square root of eighteen on the diagonal, exactly equation 2 with one-based labels shifted to zero-based labels.",
+      "dependencies": "Only the source equation 2 and elementary finite-vector normalization are needed to identify the target. The certificate excluding maximally entangled strategies does not prove this stronger forced-factor conclusion.",
+      "hypotheses": "The weights are real positive and no arbitrary complex conjugate or parameter is substituted for them. The denominator is a nonzero real number cast to complex, so complex division has the intended normalization.",
+      "nonvacuity": "The squared norm of Phi is (one plus one plus four plus four plus four plus four) divided by eighteen, hence one. Its diagonal coefficient matrix has rank six and is therefore not a product vector.",
+      "quantifiers": "The extraction conclusion fixes the same target coefficient at every pair a,b of six-dimensional indices and every auxiliary p,q. It does not let the solver choose an unspecified entangled target state.",
+      "scope_and_credit": "The target state belongs to Lalonde Section 4.1 equation 2. Chen’s reduced game changes its state and answer sets; no statement about that reduced target is used to replace this six-dimensional factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-dimensional spaces are explicitly excluded, and the zero vector fails unit norm. If one local dimension is one every unit vector factors, so the entanglement guard excludes that boundary rather than fabricating a counterexample.",
+      "clause": "all-states",
+      "conclusion": "For every such state that supports some perfect strategy, the extraction property is required. The conclusion is independent of which particular perfect POVMs witness existence and asks only for state extraction.",
+      "definitions": "lalUnit is the sum of the squared complex moduli of all coefficients equal to one. Nonexistence of a factorization psi(i,j)=u(i)v(j) is exactly Schmidt rank greater than one for a nonzero bipartite pure vector.",
+      "dependencies": "The source uses a ket for the state in the selected sentence and discusses pure-state self-testing again in Section 5. The finite array representation is ordinary product-basis expansion; an arbitrary mixed density input is not being silently claimed.",
+      "hypotheses": "Finite-dimensional pure entangled states are the domain. No reality restriction, maximal-entanglement requirement, equal local dimension, Schmidt-rank upper bound or divisibility assumption is imposed on the input.",
+      "nonvacuity": "Taking m=n=6 and the state of equation 2 gives a unit entangled input with a perfect strategy. Rectangular larger spaces also allow zero-padding and arbitrary local changes of basis without leaving the universal domain.",
+      "quantifiers": "The outer universal dimensions m,n range independently over all positive naturals. Every complex coefficient array psi on Fin m by Fin n satisfying unit norm and nonproduct guards is included, with no fixed Schmidt basis or prescribed spectrum.",
+      "scope_and_credit": "Lalonde’s selected page-four sentence says any entangled ket enabling perfect play. The target covers that pure-state claim; a mixed-input theorem with density-operator junk or a robust self-test would be a separate stronger question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero outcome effect is allowed and contributes zero Born probability. The condition is complex equality to zero, which is neither weaker nor stronger than real probability zero because the quadratic form is already real by Hermiticity.",
+      "clause": "play",
+      "conclusion": "Because each product effect is positive, every displayed probability is real and nonnegative; normalization makes the full answer probabilities sum to one. With all twelve input pairs having positive probability, success one is equivalent to vanishing on every forbidden event.",
+      "definitions": "Each local effect is a complex Hermitian positive semidefinite matrix, and effects sum to the identity for each input. The four-index sum is exactly the quadratic form of A(x,a) tensor B(y,b) on the shared vector.",
+      "dependencies": "Section 2 permits local measurements and takes full-support uniform input distribution. Section 4.2 uses positive effects as M-star-M with sum identity, corroborating the POVM convention; that neighboring theorem is context, not an extra omission in this review.",
+      "hypotheses": "General POVMs are admitted, including zero effects, with no projector, commutation-between-settings or tracial premise. Separate local matrix factors and a shared state model the no-communication tensor-product strategy.",
+      "nonvacuity": "For the source state, normalized real basis columns give rank-one projector POVMs. A forbidden probability is the squared modulus of the normalized weighted dot product, so it vanishes exactly where lalLoses holds.",
+      "quantifiers": "lalPerfect existentially chooses four six-outcome Alice POVMs and three six-outcome Bob POVMs, then universally requires zero probability for every losing output pair at every input pair. One fixed local family must serve all those tests.",
+      "scope_and_credit": "The state question uses the original game’s perfect entangled strategies. The author’s no-perfect-maximally-entangled certificate and Chen’s reduced-game rigidity are distinct results and cannot settle this universal extraction hypothesis by themselves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Auxiliary dimension one is permitted; it need not be at least six. The input dimensions need not be multiples of six, since the codomains can be chosen larger and unused directions extended orthogonally without affecting the given input vector.",
+      "clause": "local",
+      "conclusion": "An isometry followed by discarding its own auxiliary system is a local quantum channel. Conversely any pair of finite local channels has Stinespring isometries U,V into a six-dimensional output and a retained finite environment.",
+      "definitions": "U-conjugate-transpose times U equal to identity, and the analogous equation for V, mean their columns are orthonormal. These are isometric linear embeddings into target-six times a local auxiliary space, not coisometries or postselected filters.",
+      "dependencies": "The equivalence with deterministic local channels is a standard finite-dimensional Stinespring argument, supplied explicitly in the hand bridge. The source’s phrase local operations is not an explicit formula for isometries and is not represented as such.",
+      "hypotheses": "The interpretation of local operations is deterministic separate trace-preserving quantum channels, as in state self-testing without communication. No stochastic success branch, nonlocal isometry or adaptive communication protocol is admitted.",
+      "nonvacuity": "For the exact source state in local dimension six, take r=s=1 and use the canonical identification of Fin 6 with Fin 6 times Fin 1. Both matrices are isometries on the whole local spaces and give the required extraction.",
+      "quantifiers": "The conclusion independently chooses positive auxiliary dimensions r,s and rectangular complex matrices U,V on the full original local spaces. The dimensions are unrestricted and can be enlarged to extend an isometry off Schmidt support.",
+      "scope_and_credit": "Lalonde’s self-test formulation is read in the usual deterministic separate-local-operation sense. If local operations were instead meant to allow communication or postselection, equivalence would require a different premise; no such protocol is specified in the selected source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A channel-level description may display a mixed residual after further discarding environments. Retaining those environments purifies it on each local dilation, so the target’s pure eta is not an extra restriction for a pure input. A mixed original input is outside the selected ket statement.",
+      "clause": "extract",
+      "conclusion": "After Stinespring dilation the entire output remains pure. If its target registers have pure marginal Phi, Schmidt decomposition across target versus environments has rank one, so the output is Phi tensor eta; any global phase is absorbed into eta.",
+      "definitions": "The left side sums U(a,p,i)V(b,q,j)psi(i,j), the tensor action in output order ((a,p),(b,q)). The right side is Phi(a,b)eta(p,q), exactly the regrouping of target-target and auxiliary-auxiliary registers.",
+      "dependencies": "The pure-marginal factorization and finite local dilation prove both directions of the operational bridge. This hand argument is not a Lean implementation or proof of the unknown self-testing assertion for every perfect strategy.",
+      "hypotheses": "The input is pure and the desired output marginal is the pure state Phi. No condition makes eta a product between the two environments; an arbitrarily entangled residual pure vector is allowed.",
+      "nonvacuity": "With the six-dimensional source state, eta is the scalar-one vector on the one-by-one auxiliary space and U,V are canonical identities. Every coefficient equation then holds and all normalization conditions are met.",
+      "quantifiers": "One normalized auxiliary coefficient array eta and the same local U,V must satisfy every output coefficient equation simultaneously. It cannot depend on the output coordinate or on the game inputs, and no measurement-device rigidity is added.",
+      "scope_and_credit": "The target concludes exact state extraction only. It does not assert uniqueness of POVMs, robustness, a reduced-game equivalence, a tracial state condition or extraction under communication, matching the selected Lalonde conjecture’s role.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60546eeca29c01e75732cadbf837bca1341e25e6266af15dd2cdd36a5d7f6c39",
+  "repository": "lean4human/L4H-20261228-064334-6ACB-StateSelfTestingInLalondeSixAnswerInnerProductGame",
+  "reviewer_operation": "site-review-9Sbzj5qtIsV8XZpHcRuKsYyTius1zlthahMUunG_0Lc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six audited clauses reconstruct the selected conjecture without using its title: the exact original weighted inner-product predicate, the normalized six-dimensional target, every finite pure entangled input ket, all local positive normalized measurements giving perfect play, separate local operations represented by whole-space isometries, and the exact target factor with unrestricted normalized auxiliary entanglement. Column scaling, Born probabilities, finite local dilation, pure-marginal factorization and the source perfect-strategy control preserve the complete domain and conclusion. The inventory asks for state extraction only, matching the selected sentence; it makes no device-rigidity or robustness claim.",
+  "source_digest": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5",
+  "target_id": "proposition"
+}
