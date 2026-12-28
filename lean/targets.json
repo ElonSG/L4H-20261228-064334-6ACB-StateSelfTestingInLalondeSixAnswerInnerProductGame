@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-064334-6ACB-StateSelfTestingInLalondeSixAnswerInnerProductGame",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "157ef0cd5a4ea9bd2440c41224f2bf061f1df4c4bb70186e77d7729832c099d4",
+      "source": {
+        "revision": "b66a77ed3c06595087d91de6bae97ec3dbe68eaa",
+        "path": "README.md",
+        "sha256": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5",
+        "authors": [
+          "Olivier Lalonde"
+        ],
+        "locator": "Section 4.1, page 4, last paragraph, second sentence",
+        "prior_credit": "Lalonde gives the original weighted inner product game, the perfect strategy and the exclusion of maximal entanglement. Chen proves a self-test after deleting a coordinate and reducing the answer sets."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every finite-dimensional bipartite entangled pure state $|\\psi\\rangle$ that permits perfect play in Lalonde’s inner product game $\\mathfrak G_{4,3,6,6}$ admits local isometries extracting the state\n$$|\\Phi\\rangle=\\frac{|00\\rangle+|11\\rangle+2|22\\rangle+2|33\\rangle+2|44\\rangle+2|55\\rangle}{\\sqrt{18}}.$$\nPrecisely, there must exist positive integers $r,s$, isometries $U:\\mathbb C^m\\to\\mathbb C^6\\otimes\\mathbb C^r$ and $V:\\mathbb C^n\\to\\mathbb C^6\\otimes\\mathbb C^s$, and a unit vector $|\\eta\\rangle\\in\\mathbb C^r\\otimes\\mathbb C^s$ such that $(U\\otimes V)|\\psi\\rangle=|\\Phi\\rangle\\otimes|\\eta\\rangle$ after grouping the two six-dimensional registers together.",
+          "title": "State self-testing in Lalonde’s six-answer inner product game",
+          "value": "This asks how precisely the zero probabilities of the original game determine the entanglement shared by its players."
+        },
+        "zh": {
+          "statement": "在 Lalonde 的内积游戏 $\\mathfrak G_{4,3,6,6}$ 中，能让双方必胜的每个有限维二体纠缠纯态 $|\\psi\\rangle$，是否都能通过局域等距映射提取出下列态？\n$$|\\Phi\\rangle=\\frac{|00\\rangle+|11\\rangle+2|22\\rangle+2|33\\rangle+2|44\\rangle+2|55\\rangle}{\\sqrt{18}}.$$\n确切地说，要求存在正整数 $r,s$、等距映射 $U:\\mathbb C^m\\to\\mathbb C^6\\otimes\\mathbb C^r$ 和 $V:\\mathbb C^n\\to\\mathbb C^6\\otimes\\mathbb C^s$，以及单位向量 $|\\eta\\rangle\\in\\mathbb C^r\\otimes\\mathbb C^s$。把两个六维寄存器排到前面后，应有 $(U\\otimes V)|\\psi\\rangle=|\\Phi\\rangle\\otimes|\\eta\\rangle$。",
+          "title": "Lalonde 六输出内积游戏的量子态自检",
+          "value": "问题考察原游戏中一组概率为零的事件能在多大程度上确定双方共享的纠缠资源。"
+        }
+      }
+    }
+  }
 }
