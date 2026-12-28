@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the game is a self-test",
+      "id": "game",
+      "lean_fragment": "(∑ i : Fin 6, lalAlice x a i * lalWeight i * lalBob y b i) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the state (2)",
+      "id": "target",
+      "lean_fragment": "(if a = b then (lalWeight a : ℂ) / (Real.sqrt 18 : ℂ) else 0) * η p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any entangled state",
+      "id": "all-states",
+      "lean_fragment": "∀ ψ : Fin m → Fin n → ℂ, lalUnit ψ →\n    (¬ ∃ (u : Fin m → ℂ) (v : Fin n → ℂ), ∀ i j, ψ i j = u i * v j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a perfect entangled strategy for the game",
+      "id": "play",
+      "lean_fragment": "∀ x y a b, lalLoses x y a b →\n      (∑ i, ∑ j, ∑ k, ∑ l,\n        star (ψ i j) * A x a i k * B y b j l * ψ k l) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "using local operations",
+      "id": "local",
+      "lean_fragment": "U.conjTranspose * U = 1 ∧ V.conjTranspose * V = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can be extracted out of",
+      "id": "extract",
+      "lean_fragment": "lalPerfect ψ → lalExtract ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b66a77ed3c06595087d91de6bae97ec3dbe68eaa",
+  "reading": {
+    "en": {
+      "contribution": "The proposition uses all seven original bases and asks only for exact extraction of the shared state by local operations.",
+      "credit": "Lalonde posed this question. Chen proved state and measurement rigidity for a reduced game with one fewer answer per player.",
+      "motivation": "Can two players win the original game with certainty without containing the particular state Lalonde used?",
+      "statement": "Every finite-dimensional bipartite entangled pure state $|\\psi\\rangle$ that permits perfect play in Lalonde’s inner product game $\\mathfrak G_{4,3,6,6}$ admits local isometries extracting the state\n$$|\\Phi\\rangle=\\frac{|00\\rangle+|11\\rangle+2|22\\rangle+2|33\\rangle+2|44\\rangle+2|55\\rangle}{\\sqrt{18}}.$$\nPrecisely, there must exist positive integers $r,s$, isometries $U:\\mathbb C^m\\to\\mathbb C^6\\otimes\\mathbb C^r$ and $V:\\mathbb C^n\\to\\mathbb C^6\\otimes\\mathbb C^s$, and a unit vector $|\\eta\\rangle\\in\\mathbb C^r\\otimes\\mathbb C^s$ such that $(U\\otimes V)|\\psi\\rangle=|\\Phi\\rangle\\otimes|\\eta\\rangle$ after grouping the two six-dimensional registers together.",
+      "title": "State self-testing in Lalonde’s six-answer inner product game"
+    },
+    "zh": {
+      "contribution": "命题保留原来的七组基，只要求通过局域操作精确提取共享态。",
+      "credit": "Lalonde 提出了原问题。Chen 对双方各少一个答案的游戏证明了量子态和测量的刚性。",
+      "motivation": "双方能否在不包含 Lalonde 构造的特定量子态的情况下必胜？",
+      "statement": "在 Lalonde 的内积游戏 $\\mathfrak G_{4,3,6,6}$ 中，能让双方必胜的每个有限维二体纠缠纯态 $|\\psi\\rangle$，是否都能通过局域等距映射提取出下列态？\n$$|\\Phi\\rangle=\\frac{|00\\rangle+|11\\rangle+2|22\\rangle+2|33\\rangle+2|44\\rangle+2|55\\rangle}{\\sqrt{18}}.$$\n确切地说，要求存在正整数 $r,s$、等距映射 $U:\\mathbb C^m\\to\\mathbb C^6\\otimes\\mathbb C^r$ 和 $V:\\mathbb C^n\\to\\mathbb C^6\\otimes\\mathbb C^s$，以及单位向量 $|\\eta\\rangle\\in\\mathbb C^r\\otimes\\mathbb C^s$。把两个六维寄存器排到前面后，应有 $(U\\otimes V)|\\psi\\rangle=|\\Phi\\rangle\\otimes|\\eta\\rangle$。",
+      "title": "Lalonde 六输出内积游戏的量子态自检"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-064334-6ACB-StateSelfTestingInLalondeSixAnswerInnerProductGame",
+  "review_scope": {
+    "boundary_cases": "Zero vectors and product inputs are excluded. Effects may be zero and need not be projections. No rank or dimension divisibility is imposed on an input. Local ancillas may have dimension one and may also be entangled with each other in the output.",
+    "correspondence": {
+      "conclusion": "Two independent matrices with orthonormal columns are isometries on the whole local spaces. Each coordinate of their tensor action is required to equal the coefficient of the stated target times that of one arbitrary normalized residual vector. The ordering pairs each target register with its own auxiliary register.",
+      "correspondence": "The source uses ket notation for the input and specifies local operations. An isometry on each side followed by discarding its auxiliary register is a pair of deterministic local channels producing the desired state. Conversely, dilate each finite local channel to an isometry by retaining a Kraus index on that side. The joint output on the pure input is pure. Since the two target registers have a pure marginal, the joint vector has Schmidt rank one across target and auxiliary registers. Its phase can be absorbed into the auxiliary vector. This yields the displayed equality. Positive auxiliary dimensions are unrestricted. Conversely every choice of POVMs in the hypothesis is an allowed strategy, so either a proof or a refutation settles the state question.",
+      "definitions": "Indexing starts at zero. For each matrix in Appendix A the first argument of its Lean basis is the answer and the second is the row. Each vector lists the signs of a column. Its nonzero entries all have equal magnitude in the PDF. Dividing each integer vector by its Euclidean length gives exactly that column. The positive rescaling factors cancel from the zero test in equation 1. The vectors agree entry by entry with the accompanying Game file and give 220 losing events in 432 cases.",
+      "hypotheses": "A normalized complex coefficient array encodes any finite bipartite pure state in product bases. Failure to factor as an outer product is precisely entanglement. Rectangular arrays also cover unequal dimensions, equivalent to padding finite spaces by zeros and extending measurements. For each question the six positive semidefinite effects sum to the identity. The displayed four-index sum is the Born probability for the two local effects. Each input has positive probability, so perfect play is equivalent to the vanishing of every forbidden probability.",
+      "reviewer": "site-review-9Sbzj5qtIsV8XZpHcRuKsYyTius1zlthahMUunG_0Lc",
+      "scope": "This is exact extraction for the original predicate and finite pure input kets. It neither identifies the measuring devices nor requires robustness or classical communication. No reduced answer sets, postselection, tracial restriction or assumed Schmidt basis enter the hypothesis.",
+      "source_statement": "Every entangled pure state enabling a perfect strategy for the original game allows local extraction of the particular state from equation 2. Section 5 item 2 repeats this assertion."
+    },
+    "dependencies": "Mathlib supplies finite vectors, complex numbers, matrix positivity, conjugate transpose and finite sums. The input data and both operational predicates are defined in the target file.",
+    "domains": "Dimensions are positive natural numbers. Input and output sets are finite. States, isometries and effects are complex. Only the zero test defining the fixed game uses integer arithmetic.",
+    "nonvacuity": "Use the state of equation 2 in six dimensions and measure each side in its specified real orthonormal basis. Its squared norm is the sum of two ones and four fours divided by eighteen. Every forbidden amplitude is a normalized weighted dot product equal to zero. The state is entangled and the identity maps with one-dimensional auxiliary spaces give the extraction.",
+    "preparer": "site-publication-b66a77ed3c06595087d91de6bae97ec3dbe68eaa",
+    "reviewer": "site-review-9Sbzj5qtIsV8XZpHcRuKsYyTius1zlthahMUunG_0Lc",
+    "source_sha256": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5",
+    "target_digest": "157ef0cd5a4ea9bd2440c41224f2bf061f1df4c4bb70186e77d7729832c099d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Olivier Lalonde"
+    ],
+    "locator": "Section 4.1, page 4, last paragraph, second sentence",
+    "path": "README.md",
+    "prior_credit": "Lalonde gives the original weighted inner product game, the perfect strategy and the exclusion of maximal entanglement. Chen proves a self-test after deleting a coordinate and reducing the answer sets.",
+    "revision": "b66a77ed3c06595087d91de6bae97ec3dbe68eaa",
+    "sha256": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5"
+  },
+  "source_digest": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5",
+  "sources": {
+    "README.md": {
+      "sha256": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.Fin.VecNotation\n\nopen scoped ComplexOrder\n\ndef lalWeight : Fin 6 → ℤ := ![1, 1, 2, 2, 2, 2]\n\ndef lalBasis0 : Fin 6 → Fin 6 → ℤ :=\n  ![![0,0,0,0,0,1],\n    ![0,0,0,0,1,0],\n    ![0,0,0,1,0,0],\n    ![0,0,1,0,0,0],\n    ![1,-1,0,0,0,0],\n    ![1,1,0,0,0,0]]\n\ndef lalBasis1 : Fin 6 → Fin 6 → ℤ :=\n  ![![1,-1,0,0,0,0],\n    ![1,1,0,0,0,0],\n    ![0,0,1,-1,-1,1],\n    ![0,0,1,-1,1,-1],\n    ![0,0,1,1,-1,-1],\n    ![0,0,1,1,1,1]]\n\ndef lalBasis2 : Fin 6 → Fin 6 → ℤ :=\n  ![![0,0,1,-1,-1,-1],\n    ![0,0,1,-1,1,1],\n    ![1,-1,0,0,-1,1],\n    ![1,-1,0,0,1,-1],\n    ![1,1,-1,-1,0,0],\n    ![1,1,1,1,0,0]]\n\ndef lalBasis3 : Fin 6 → Fin 6 → ℤ :=\n  ![![0,0,1,1,-1,1],\n    ![0,0,1,1,1,-1],\n    ![1,-1,-1,1,0,0],\n    ![1,-1,1,-1,0,0],\n    ![1,1,0,0,-1,-1],\n    ![1,1,0,0,1,1]]\n\ndef lalBasis4 : Fin 6 → Fin 6 → ℤ :=\n  ![![0,0,0,0,1,-1],\n    ![0,0,0,0,1,1],\n    ![0,0,1,-1,0,0],\n    ![0,0,1,1,0,0],\n    ![1,-1,0,0,0,0],\n    ![1,1,0,0,0,0]]\n\ndef lalBasis5 : Fin 6 → Fin 6 → ℤ :=\n  ![![0,0,0,1,-1,0],\n    ![0,0,0,1,1,0],\n    ![1,-1,-1,0,0,1],\n    ![1,-1,1,0,0,-1],\n    ![1,1,-1,0,0,-1],\n    ![1,1,1,0,0,1]]\n\ndef lalBasis6 : Fin 6 → Fin 6 → ℤ :=\n  ![![0,0,0,1,0,1],\n    ![0,0,1,0,1,0],\n    ![1,-1,-1,0,1,0],\n    ![1,-1,1,0,-1,0],\n    ![1,1,0,-1,0,1],\n    ![1,1,0,1,0,-1]]\n\ndef lalAlice : Fin 4 → Fin 6 → Fin 6 → ℤ :=\n  ![lalBasis0, lalBasis1, lalBasis2, lalBasis3]\n\ndef lalBob : Fin 3 → Fin 6 → Fin 6 → ℤ :=\n  ![lalBasis4, lalBasis5, lalBasis6]\n\ndef lalLoses (x : Fin 4) (y : Fin 3) (a b : Fin 6) : Prop :=\n  (∑ i : Fin 6, lalAlice x a i * lalWeight i * lalBob y b i) = 0\n\ndef lalUnit {m n : ℕ} (ψ : Fin m → Fin n → ℂ) : Prop :=\n  (∑ i, ∑ j, Complex.normSq (ψ i j)) = 1\n\ndef lalPOVM {m : ℕ} (E : Fin 6 → Matrix (Fin m) (Fin m) ℂ) : Prop :=\n  (∀ a, (E a).PosSemidef) ∧ (∑ a, E a) = 1\n\ndef lalPerfect {m n : ℕ} (ψ : Fin m → Fin n → ℂ) : Prop :=\n  ∃ (A : Fin 4 → Fin 6 → Matrix (Fin m) (Fin m) ℂ)\n    (B : Fin 3 → Fin 6 → Matrix (Fin n) (Fin n) ℂ),\n    (∀ x, lalPOVM (A x)) ∧ (∀ y, lalPOVM (B y)) ∧\n    ∀ x y a b, lalLoses x y a b →\n      (∑ i, ∑ j, ∑ k, ∑ l,\n        star (ψ i j) * A x a i k * B y b j l * ψ k l) = 0\n\ndef lalExtract {m n : ℕ} (ψ : Fin m → Fin n → ℂ) : Prop :=\n  ∃ (r s : ℕ) (η : Fin r → Fin s → ℂ)\n    (U : Matrix (Fin 6 × Fin r) (Fin m) ℂ)\n    (V : Matrix (Fin 6 × Fin s) (Fin n) ℂ),\n    0 < r ∧ 0 < s ∧ lalUnit η ∧\n    U.conjTranspose * U = 1 ∧ V.conjTranspose * V = 1 ∧\n    ∀ (a b : Fin 6) (p : Fin r) (q : Fin s),\n      (∑ i, ∑ j, U (a,p) i * V (b,q) j * ψ i j) =\n        (if a = b then (lalWeight a : ℂ) / (Real.sqrt 18 : ℂ) else 0) * η p q\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 0 < m → 0 < n →\n    ∀ ψ : Fin m → Fin n → ℂ, lalUnit ψ →\n    (¬ ∃ (u : Fin m → ℂ) (v : Fin n → ℂ), ∀ i j, ψ i j = u i * v j) →\n    lalPerfect ψ → lalExtract ψ\n",
+    "state": "preparing",
+    "target_digest": "157ef0cd5a4ea9bd2440c41224f2bf061f1df4c4bb70186e77d7729832c099d4"
+  },
+  "target_id": "proposition"
+}
