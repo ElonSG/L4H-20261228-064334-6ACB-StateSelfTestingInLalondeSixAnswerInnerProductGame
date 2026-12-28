@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "157ef0cd5a4ea9bd2440c41224f2bf061f1df4c4bb70186e77d7729832c099d4",
-      "source": {
-        "revision": "b66a77ed3c06595087d91de6bae97ec3dbe68eaa",
-        "path": "README.md",
-        "sha256": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5",
-        "authors": [
-          "Olivier Lalonde"
-        ],
-        "locator": "Section 4.1, page 4, last paragraph, second sentence",
-        "prior_credit": "Lalonde gives the original weighted inner product game, the perfect strategy and the exclusion of maximal entanglement. Chen proves a self-test after deleting a coordinate and reducing the answer sets."
-      },
       "reading": {
         "en": {
           "statement": "Every finite-dimensional bipartite entangled pure state $|\\psi\\rangle$ that permits perfect play in Lalonde’s inner product game $\\mathfrak G_{4,3,6,6}$ admits local isometries extracting the state\n$$|\\Phi\\rangle=\\frac{|00\\rangle+|11\\rangle+2|22\\rangle+2|33\\rangle+2|44\\rangle+2|55\\rangle}{\\sqrt{18}}.$$\nPrecisely, there must exist positive integers $r,s$, isometries $U:\\mathbb C^m\\to\\mathbb C^6\\otimes\\mathbb C^r$ and $V:\\mathbb C^n\\to\\mathbb C^6\\otimes\\mathbb C^s$, and a unit vector $|\\eta\\rangle\\in\\mathbb C^r\\otimes\\mathbb C^s$ such that $(U\\otimes V)|\\psi\\rangle=|\\Phi\\rangle\\otimes|\\eta\\rangle$ after grouping the two six-dimensional registers together.",
@@ -35,7 +23,43 @@
           "title": "Lalonde 六输出内积游戏的量子态自检",
           "value": "问题考察原游戏中一组概率为零的事件能在多大程度上确定双方共享的纠缠资源。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero vectors and product inputs are excluded. Effects may be zero and need not be projections. No rank or dimension divisibility is imposed on an input. Local ancillas may have dimension one and may also be entangled with each other in the output.",
+        "correspondence": {
+          "conclusion": "Two independent matrices with orthonormal columns are isometries on the whole local spaces. Each coordinate of their tensor action is required to equal the coefficient of the stated target times that of one arbitrary normalized residual vector. The ordering pairs each target register with its own auxiliary register.",
+          "correspondence": "The source uses ket notation for the input and specifies local operations. An isometry on each side followed by discarding its auxiliary register is a pair of deterministic local channels producing the desired state. Conversely, dilate each finite local channel to an isometry by retaining a Kraus index on that side. The joint output on the pure input is pure. Since the two target registers have a pure marginal, the joint vector has Schmidt rank one across target and auxiliary registers. Its phase can be absorbed into the auxiliary vector. This yields the displayed equality. Positive auxiliary dimensions are unrestricted. Conversely every choice of POVMs in the hypothesis is an allowed strategy, so either a proof or a refutation settles the state question.",
+          "definitions": "Indexing starts at zero. For each matrix in Appendix A the first argument of its Lean basis is the answer and the second is the row. Each vector lists the signs of a column. Its nonzero entries all have equal magnitude in the PDF. Dividing each integer vector by its Euclidean length gives exactly that column. The positive rescaling factors cancel from the zero test in equation 1. The vectors agree entry by entry with the accompanying Game file and give 220 losing events in 432 cases.",
+          "hypotheses": "A normalized complex coefficient array encodes any finite bipartite pure state in product bases. Failure to factor as an outer product is precisely entanglement. Rectangular arrays also cover unequal dimensions, equivalent to padding finite spaces by zeros and extending measurements. For each question the six positive semidefinite effects sum to the identity. The displayed four-index sum is the Born probability for the two local effects. Each input has positive probability, so perfect play is equivalent to the vanishing of every forbidden probability.",
+          "reviewer": "site-review-9Sbzj5qtIsV8XZpHcRuKsYyTius1zlthahMUunG_0Lc",
+          "scope": "This is exact extraction for the original predicate and finite pure input kets. It neither identifies the measuring devices nor requires robustness or classical communication. No reduced answer sets, postselection, tracial restriction or assumed Schmidt basis enter the hypothesis.",
+          "source_statement": "Every entangled pure state enabling a perfect strategy for the original game allows local extraction of the particular state from equation 2. Section 5 item 2 repeats this assertion."
+        },
+        "dependencies": "Mathlib supplies finite vectors, complex numbers, matrix positivity, conjugate transpose and finite sums. The input data and both operational predicates are defined in the target file.",
+        "domains": "Dimensions are positive natural numbers. Input and output sets are finite. States, isometries and effects are complex. Only the zero test defining the fixed game uses integer arithmetic.",
+        "evidence": {
+          "audit_sha256": "5b3e1b6120a1e01a30994bfae8cdc1ffbfd19b66b510ec88ad0111ddd42b8c06",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60546eeca29c01e75732cadbf837bca1341e25e6266af15dd2cdd36a5d7f6c39"
+        },
+        "nonvacuity": "Use the state of equation 2 in six dimensions and measure each side in its specified real orthonormal basis. Its squared norm is the sum of two ones and four fours divided by eighteen. Every forbidden amplitude is a normalized weighted dot product equal to zero. The state is entangled and the identity maps with one-dimensional auxiliary spaces give the extraction.",
+        "preparer": "site-publication-b66a77ed3c06595087d91de6bae97ec3dbe68eaa",
+        "reviewer": "site-review-9Sbzj5qtIsV8XZpHcRuKsYyTius1zlthahMUunG_0Lc",
+        "source_sha256": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5",
+        "target_digest": "157ef0cd5a4ea9bd2440c41224f2bf061f1df4c4bb70186e77d7729832c099d4"
+      },
+      "source": {
+        "authors": [
+          "Olivier Lalonde"
+        ],
+        "locator": "Section 4.1, page 4, last paragraph, second sentence",
+        "path": "README.md",
+        "prior_credit": "Lalonde gives the original weighted inner product game, the perfect strategy and the exclusion of maximal entanglement. Chen proves a self-test after deleting a coordinate and reducing the answer sets.",
+        "revision": "b66a77ed3c06595087d91de6bae97ec3dbe68eaa",
+        "sha256": "94d38d9681e9fcc64eb3cd18863792c9af5e7b92a59dd27fbb49aa628cb298b5"
+      },
+      "state": "ready",
+      "target_digest": "157ef0cd5a4ea9bd2440c41224f2bf061f1df4c4bb70186e77d7729832c099d4"
     }
   }
 }
